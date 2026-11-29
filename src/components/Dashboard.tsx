@@ -8,6 +8,7 @@ import { Meal } from "../models/Meal";
 import { generateClient } from "aws-amplify/data";
 import type { Schema } from "../../amplify/data/resource";
 import { FoodItem } from "../models/FoodItem";
+import AIAssistant from "./AIAssistant";
 
 // Creates a client we can use to perform database operations
 const client = generateClient<Schema>();
@@ -537,15 +538,12 @@ export default function Dashboard({
           </section>
         )}
 
-	{/* This section is displayed when the AI Assistant tab is selected; not fully functional yet */}
+	{/* This section is displayed when the AI Assistant tab is selected */}
         {page === "AI Assistant" && (
-          <section className="panel">
-            <h2>AI Fitness Assistant</h2>
-            <p>
-              Soon you'll be able to ask questions about
-              your workouts, nutrition, and fitness goals.
-            </p>
-          </section>
+          <AIAssistant
+	    workouts={workouts}
+	    meals={meals}
+	  />
         )}
       </main>
     </div>

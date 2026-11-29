@@ -1,5 +1,8 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 
+// Import the AI Assistant Lambda function
+import { aiAssistant } from "../functions/ai-assistant/resource";
+
 /*== STEP 1 ===============================================================
 The section below creates a Todo database table with a "content" field. Try
 adding a new "isDone" field as a boolean. The authorization rule below
@@ -7,6 +10,19 @@ specifies that any user authenticated via an API key can "create", "read",
 "update", and "delete" any "Todo" records.
 =========================================================================*/
 const schema = a.schema({
+
+  // Custom query for communicating with the AI Assistant
+  askAssistant: a
+    .query()
+    .arguments({
+        message: a.string().required(),
+	workoutHistory: a.string(),
+	mealHistory: a.string()
+    })
+    .returns(a.string())
+    .authorization((allow) => [allow.authenticated()])
+    .handler(a.handler.function(aiAssistant)),
+
   Todo: a
     .model({
       content: a.string(),
